@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  background: #f8fafc;
+}
+
+body {
+  margin: 0;
+  color: #0f172a;
+}
+
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 transparent;
+}
