@@ -1,52 +1,41 @@
-# Semantic ATS Hackathon Submission
+# 🚀 Semantic ATS Command Center
 
-## Folder Architecture
+![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini_1.5_Flash-8E75B2?style=for-the-badge&logo=google&logoColor=white)
 
-```text
-C:\Smthg
-├── backend
-│   ├── main.py
-│   ├── requirements.txt
-│   └── .env.example
-├── frontend
-│   ├── index.html
-│   ├── package.json
-│   ├── postcss.config.js
-│   ├── tailwind.config.js
-│   ├── vite.config.js
-│   └── src
-│       ├── App.jsx
-│       ├── main.jsx
-│       └── style.css
-└── README.md
-```
+> **India Runs 2026 - Data & AI Challenge Submission**
+> 
+> An intelligent talent discovery and predictive ranking engine that moves beyond keyword matching. 
 
-## Backend Commands
+## 📋 Overview
+Traditional ATS filters rely on basic keyword overlap, allowing candidates to "keyword stuff" their resumes while burying genuinely qualified talent. The **Semantic ATS Command Center** solves this using a dual-stage retrieval and reasoning pipeline. 
 
-```powershell
-cd C:\Smthg\backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-notepad .env
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
-```
+It evaluates intent, career trajectory, and behavioral signals (via Redrob data) to deliver a recruiter-grade shortlist.
 
-Set `GROQ_API_KEY` in `.env`. The included `.env.example` points `DATA_DIR` at the challenge folder on `D:\stuffs\...`.
+## ✨ Key Features
+* **Dual-Stage Ranking:** Utilizes an in-memory `FAISS` vector index for millisecond candidate retrieval, followed by deep LLM reasoning.
+* **Contextual Understanding:** Replaces basic string matching with `SentenceTransformers` to match the *meaning* of the Job Description against candidate profiles.
+* **Recruiter-Grade Justifications:** Google Gemini 1.5 Flash provides a 2-sentence reasoning block for every candidate, explaining exactly why they fit the role.
+* **Compute Optimized:** Implements Batch Embedding (size 256) to process thousands of candidates rapidly without hitting API bottlenecks.
 
-## Frontend Commands
+## 🏗️ System Architecture
+*(📸 Add your Mermaid architecture diagram screenshot to the repo and link it here)*
 
-```powershell
-cd C:\Smthg\frontend
-npm install
-npm run dev
-```
+* **Frontend:** React.js + Vite + Tailwind CSS
+* **Backend:** FastAPI (Python)
+* **Vector Database:** FAISS (Facebook AI Similarity Search)
+* **AI Models:** `all-MiniLM-L6-v2` (Embeddings) & Google Gemini 1.5 Flash (Reranking)
 
-Open `http://localhost:5173`.
+## 🚀 Local Setup & Installation
 
-## API
+### Prerequisites
+* Python 3.11+
+* Node.js 18+
+* Gemini API Key
 
-- `GET /api/health`: checks loaded data, model names, and candidate count.
-- `GET /api/job-description`: returns extracted DOCX job description text for the dashboard.
-- `POST /api/rank-candidates`: retrieves top 5 candidates from FAISS and reranks them with Groq.
+### Backend Setup
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
